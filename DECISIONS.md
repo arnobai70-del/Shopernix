@@ -1,0 +1,29 @@
+# Shopernix — Decision Log
+
+Format: ID · date · decision · status (Locked / Open). Open items G-xx await owner input.
+
+## Locked
+
+| ID | Date | Decision | Rationale |
+|----|------|----------|-----------|
+| D-01 | 2026-07-09 | Project name **Shopernix**; all artifacts use Shopernix branding | Owner instruction; source blueprint's "Bangladesh.com" name is superseded but retained as reference only |
+| D-02 | 2026-07-09 | Domain strategy: **shopernix.com** (primary) + **shopernix.com.bd** (redirect/canonical both) — mirroring the blueprint's dual .com/.com.bd model; subdomains: seller., academy., api., cdn., admin. | Owner chose Shopernix domains (recommended option) |
+| D-03 | 2026-07-09 | M3 pilot training batch = **2,000–3,000 entrepreneurs** (handwritten red-pen annotation in ref image 03 overrides printed 1,000) | Owner confirmed annotation as intended value |
+| D-04 | 2026-07-09 | M4 second-batch onboarding target = **10,000** (as printed; red annotations 30,000/50,000 NOT adopted) | Owner confirmed printed value |
+| D-05 | 2026-07-09 | Tech stack locked (full detail in SYSTEM_ARCHITECTURE.md): Next.js SSR+PWA · NestJS microservices · Flutter customer+seller apps · PostgreSQL + Redis + Elasticsearch · AWS (Docker, K8s, auto-scaling) · Cloudflare Enterprise WAF | Owner chose "lock now" with recommended stack |
+| D-06 | 2026-07-09 | Wallet naming: in-house wallet is **"Shopernix Wallet"** (source: "Bangladesh.com Wallet") | Consistency with D-01 |
+| D-07 | 2026-07-09 | Phase 0 complete: full requirement set extracted, no dev work started; next gate = UI/UX blueprint approval | Owner instruction (first goal: understanding → UI/UX approval) |
+
+## Open (await owner input)
+
+| ID | Question | Default assumption until answered |
+|----|----------|-----------------------------------|
+| G-01 | Platform commission % / seller payout fee structure? | Build fee config as data-driven (no hardcoding); default 0% pending finance decision |
+| G-02 | Is "Upay" a confirmed gateway at launch or future addition? | Include in payment service design, feature-flag off |
+| G-03 | Currency: BDT only, or multi-currency? | BDT only |
+| G-04 | Admin/ERP functional scope beyond "internal management"? | Minimal admin (users, QA queue, escrow, audit, analytics); expand in Phase 2 |
+| G-05 | Paperfly role: last-mile or national courier? | Treat as 4th bookable courier (API-agnostic) |
+| G-06 | Budget/CAPEX-OPEX targets for Year 1? | No budget gates in roadmap; flagged to management |
+| G-07 | Uptime/SLA & response-time SLOs? | Recommend 99.9% availability, p95 page < 2s, API p95 < 500ms (recommendation, not source) |
+| G-08 | Data residency / BIDA, NBR e-invoicing compliance requirements? | Store primary data in AWS ap-southeast (regional) — recommendation pending compliance check |
+| G-10 | Ref images 05/06 say "৫০ লাখ উদ্যোক্তা" (5 lakh) while overall target is 10 lakh — clarify scope | 10 lakh = total platform users; 5 lakh = trained-entrepreneur milestone; needs confirmation |
