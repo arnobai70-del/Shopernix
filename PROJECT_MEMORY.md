@@ -36,7 +36,7 @@ Persistent context for any session. Update at end of every session. Read this FI
 - Only **AP-03** lacks a design (pending native-app batch, D-09/Q2). No mobile/tablet PNGs — responsive layouts are derived (D-09/Q1).
 
 ## Locked Decisions (full detail in DECISIONS.md)
-- D-01 name Shopernix · D-02 domain strategy · D-03 pilot 2,000–3,000 · D-04 M4 target 10,000 · D-05 stack locked · D-06 Shopernix Wallet · D-07 Phase 0 complete / UI-UX gate.
+- D-01 name Shopernix · D-02 domain strategy · D-03 pilot 2,000–3,000 · D-04 M4 target 10,000 · D-05 stack locked · D-06 Shopernix Wallet · D-07 Phase 0 complete / UI-UX gate · D-08 workspace + canonical `main` + docs-only until D-07 · D-09 design package approval (Q1–Q9).
 
 ## Phase gates
 - **NOW = Phase 0:** docs done; **next gate = UI_UX_BLUEPRINT.md approval (D-07).** No app/backend/DB code until it's approved.
@@ -44,11 +44,11 @@ Persistent context for any session. Update at end of every session. Read this FI
 - Phase 2: architecture freeze → schema + CI/CD + first services.
 - Phase 3: dev per DEVELOPMENT_ROADMAP.md week sequencing.
 
-## Git/GitHub state (verified 2026-07-12; re-verified session 3)
+## Git/GitHub state (verified session 5, 2026-12-10)
 - Canonical branch: local `main` tracking `origin/main`. The `master` name no longer exists in this repo; surviving `master` mentions in older notes are history only.
 - Remote `origin` -> `https://github.com/arnobai70-del/Shopernix.git` (HTTPS; no credentials embedded in the URL - never commit tokens, keys or .env).
-- Session-3 re-check: HEAD `44db01a` = `origin/main`, working tree clean, no locks; fetch confirmed in sync.
-- All Phase 0 docs + PDF + README are tracked; nothing was lost in the merge repair.
+- HEAD = `origin/main` = `3b612ff` ("Add approved design reference: 289 PNG + screen index (zip excluded)"). Pushed this session; ahead/behind 0/0; working tree clean, no locks.
+- `.gitignore` excludes `designs/Shopernix_Desktop_Final.zip` (97 MB archive present locally, never committed).
 
 ## Gotchas for future sessions
 - Bengali transcription has ligature/spacing artifacts (e.g., "কাঠা মা" = "কাঠামো" framework). Don't treat OCR spacing as content; the reference images are authoritative.
