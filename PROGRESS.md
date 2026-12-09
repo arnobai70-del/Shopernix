@@ -30,3 +30,19 @@
 
 ## Next session start point
 Collect owner answers to G-01..G-10 → run owner review of UI_UX_BLUEPRINT.md → approval (D-07 gate).
+
+## Session 3 - Documentation & project-memory maintenance (no code)
+
+**Completed**
+- Verified workspace `C:\Shopernix`: all 13 Phase 0 docs + `Shopernix_Project.pdf` + `README.md` present and tracked.
+- Verified GitHub sync: branch `main` tracking `origin/main`, HEAD `44db01a`, working tree clean; remote `https://github.com/arnobai70-del/Shopernix.git` (HTTPS, no credentials embedded).
+- Corrected the obsolete branch name: `master` -> `main` in PROJECT_MEMORY.md (active-branch references only; the historical `.git/refs/heads/master.lock` note from session 2 is kept as fact).
+- Created `.clinerules` - persistent cross-session rules (workspace, phase gate, requirements discipline, business invariants, token budget, Bengali replies).
+- Closed G-09 in DECISIONS.md with rationale: Month-4 red-pen annotations 30,000 / 50,000 explicitly rejected, printed 10,000 confirmed by owner (D-04).
+- Locked D-08: permanent workspace + canonical `main` branch + documentation-only work until UI/UX approval.
+
+**Not done (by instruction)**
+- No application, backend, database, DDL or dependency work. `UI_UX_BLUEPRINT.md` remains DRAFT; gate D-07 still open.
+
+**Next session start point**
+Owner review of `UI_UX_BLUEPRINT.md` -> approval -> Phase 1 (wireframes + DDL from DATABASE_PLAN.md). Still pending: answers to G-01..G-08 and G-10. No dates asserted for this session.

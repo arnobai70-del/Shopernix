@@ -1,6 +1,7 @@
 # Shopernix — Project Memory (cross-session)
 
 Persistent context for any session. Update at end of every session. Read this FIRST after CLAUDE.md.
+- **Permanent workspace:** `C:\Shopernix` (Windows + VS Code). Canonical branch `main` -> `origin/main`.
 
 ## Source of truth
 - Blueprint: `Shopernix_Project.pdf` (repo root). 9 text pages + 9 reference images (01–09).
@@ -36,8 +37,10 @@ Persistent context for any session. Update at end of every session. Read this FI
 - Phase 2: architecture freeze → schema + CI/CD + first services.
 - Phase 3: dev per DEVELOPMENT_ROADMAP.md week sequencing.
 
-## Git/GitHub state (verified 2026-07-12)
-- Local branch `master` = GitHub `main` (merged, fast-forward pushed, 3142f18+doc updates). Working tree clean, no locks.
+## Git/GitHub state (verified 2026-07-12; re-verified session 3)
+- Canonical branch: local `main` tracking `origin/main`. The `master` name no longer exists in this repo; surviving `master` mentions in older notes are history only.
+- Remote `origin` -> `https://github.com/arnobai70-del/Shopernix.git` (HTTPS; no credentials embedded in the URL - never commit tokens, keys or .env).
+- Session-3 re-check: HEAD `44db01a` = `origin/main`, working tree clean, no locks; fetch confirmed in sync.
 - All Phase 0 docs + PDF + README are tracked; nothing was lost in the merge repair.
 
 ## Gotchas for future sessions

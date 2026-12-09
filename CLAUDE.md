@@ -3,6 +3,7 @@
 Project: **Shopernix** (multi-vendor e-commerce + entrepreneur-development platform, Bangladesh).
 Source blueprint: `Shopernix_Project.pdf` in repo root (18 pages; 9 text + 9 reference images 01–09).
 GitHub: `github.com/arnobai70-del/Shopernix`.
+- Workspace: `C:\Shopernix` (permanent). Canonical branch: `main` (tracks `origin/main`); the name `master` is obsolete - do not recreate it.
 
 ## Phase status
 - **Phase 0 (current): understanding + docs + UI/UX design & approval.** No application, backend, or database development yet.
@@ -21,6 +22,7 @@ GitHub: `github.com/arnobai70-del/Shopernix`.
 | PROJECT_MEMORY.md | Cross-session memory: decisions, open questions, gotchas |
 | PROGRESS.md | What changed when (append-only log) |
 | DECISIONS.md | ADR-style record; open items G-01..G-10 |
+| .clinerules | Persistent agent rules for every session (workspace, phase gate, invariants, token budget) |
 
 ## Rules for this repo
 1. **No requirement may be silently dropped.** Every feature must have a requirement ID (from MASTER_REQUIREMENTS.md) in code, docs, or ticket refs.
@@ -30,6 +32,8 @@ GitHub: `github.com/arnobai70-del/Shopernix`.
 5. Update PROGRESS.md + PROJECT_MEMORY.md at the end of every work session.
 6. Conflicts between transcription and reference images: **flag in PROJECT_MEMORY.md §Open Questions**, do not guess (done: D-03 pilot batch, D-04 Month-4 annotations).
 7. Handwritten red-pen annotations in ref images are treated as owner intent only when confirmed — confirmations recorded in DECISIONS.md.
+8. Persistent cross-session rules live in `.clinerules` - read it right after PROJECT_MEMORY.md.
+9. Until the owner approves UI_UX_BLUEPRINT.md only documentation work is allowed (D-07 / D-08). No app, backend, DB, DDL or dependency work.
 
 ## Key locked decisions (2026-07-09, owner-approved)
 - D-01 Name/domain: Shopernix; Bangladesh.com = original blueprint name only.

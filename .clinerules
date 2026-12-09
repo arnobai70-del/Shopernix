@@ -1,0 +1,32 @@
+# Shopernix — Cline Persistent Rules (applies to every future session)
+
+## 1. Workspace & VCS
+- Permanent workspace: C:\Shopernix (Windows, VS Code). Do not work outside it.
+- Canonical branch: `main` (tracks `origin/main`). The name `master` is obsolete — never recreate it or describe it as the active branch.
+- Remote: origin -> https://github.com/arnobai70-del/Shopernix.git (HTTPS). Never commit credentials, tokens, .env or keys; redact them in reports.
+- No force-push and no history rewriting. Commit documentation/approved changes only.
+
+## 2. Phase gate (hard stop)
+- Active gate: D-07 — `UI_UX_BLUEPRINT.md` must be approved by the owner before ANY application, backend, database, DDL, scaffolding, or dependency work.
+- Allowed until approval: documentation, requirements, wireframes, design discussion, memory maintenance.
+- Never scaffold Next.js/NestJS/Flutter/PostgreSQL code "to be ready" before approval, even if asked casually mid-plan.
+
+## 3. Requirements discipline
+- `MASTER_REQUIREMENTS.md` is the single source of truth. Every requirement keeps its stable ID (BR/CF/SF/LM/SM/LG/SC/AR/RD/KP/NFR). Never renumber, never silently drop.
+- Always mark source (S) vs recommendation (R); never blend them.
+- Ambiguity -> log as G-xx in DECISIONS.md + PROJECT_MEMORY.md, never guess. Handwritten red-pen annotations count only when the owner confirms them.
+- Preserve locked decisions D-01..D-08. Any change requires a new decision ID with owner approval.
+
+## 4. Business invariants (never build around them)
+- Escrow: seller is paid only after the buyer confirms delivery.
+- Payout: automated 3-5 working days after successful delivery.
+- QA gating: every new product is verified before approval.
+- Training funnel: 5 modules -> quiz -> QR certificate -> Verified Entrepreneur badge -> ambassadors in 64 districts.
+
+## 5. Session workflow & token budget
+- Start: read `CLAUDE.md` -> `PROJECT_MEMORY.md` -> tail of `PROGRESS.md` (and `DECISIONS.md` for decisions). Do not re-read the PDF or completed docs unless a specific section is needed.
+- End: append to `PROGRESS.md` (append-only) and update `PROJECT_MEMORY.md` (state, gotchas, open questions).
+- Prefer editing the relevant section over rewriting a whole file; keep diffs small and reviewable.
+
+## 6. Communication
+- Reply in Bengali by default (owner's language). Code, filenames, IDs and commands stay English.

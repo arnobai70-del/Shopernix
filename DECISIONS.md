@@ -13,6 +13,7 @@ Format: ID · date · decision · status (Locked / Open). Open items G-xx await 
 | D-05 | 2026-07-09 | Tech stack locked (full detail in SYSTEM_ARCHITECTURE.md): Next.js SSR+PWA · NestJS microservices · Flutter customer+seller apps · PostgreSQL + Redis + Elasticsearch · AWS (Docker, K8s, auto-scaling) · Cloudflare Enterprise WAF | Owner chose "lock now" with recommended stack |
 | D-06 | 2026-07-09 | Wallet naming: in-house wallet is **"Shopernix Wallet"** (source: "Bangladesh.com Wallet") | Consistency with D-01 |
 | D-07 | 2026-07-09 | Phase 0 complete: full requirement set extracted, no dev work started; next gate = UI/UX blueprint approval | Owner instruction (first goal: understanding → UI/UX approval) |
+| D-08 | session 3 | Permanent workspace `C:\Shopernix`; canonical branch `main` (tracks `origin/main`); documentation-only work enforced until the UI/UX blueprint is approved (D-07 gate) | Owner instruction; removes the obsolete `master` reference and prevents premature scaffolding |
 
 ## Open (await owner input)
 
@@ -27,3 +28,9 @@ Format: ID · date · decision · status (Locked / Open). Open items G-xx await 
 | G-07 | Uptime/SLA & response-time SLOs? | Recommend 99.9% availability, p95 page < 2s, API p95 < 500ms (recommendation, not source) |
 | G-08 | Data residency / BIDA, NBR e-invoicing compliance requirements? | Store primary data in AWS ap-southeast (regional) — recommendation pending compliance check |
 | G-10 | Ref images 05/06 say "৫০ লাখ উদ্যোক্তা" (5 lakh) while overall target is 10 lakh — clarify scope | 10 lakh = total platform users; 5 lakh = trained-entrepreneur milestone; needs confirmation |
+
+## Closed / rejected gaps
+
+| ID | Status | Reason |
+|----|--------|--------|
+| G-09 | **Rejected - closed** | Month-4 handwritten red-pen annotations (ref image 03) read 30,000 / 50,000 additional onboardings. Per CLAUDE.md rule 7 such annotations count as owner intent only when confirmed, and on 2026-07-09 the owner confirmed the printed value **10,000** (D-04). Both annotations are therefore explicitly **not adopted** - not deferred and not to be revisited without a new owner decision. Consequence: RD-04 stays 10,000; roadmap capacity, CRM/hotline sizing and trainer load are planned against 10,000. |
