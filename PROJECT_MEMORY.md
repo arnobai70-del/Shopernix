@@ -36,6 +36,10 @@ Persistent context for any session. Update at end of every session. Read this FI
 - Phase 2: architecture freeze → schema + CI/CD + first services.
 - Phase 3: dev per DEVELOPMENT_ROADMAP.md week sequencing.
 
+## Git/GitHub state (verified 2026-07-12)
+- Local branch `master` = GitHub `main` (merged, fast-forward pushed, 3142f18+doc updates). Working tree clean, no locks.
+- All Phase 0 docs + PDF + README are tracked; nothing was lost in the merge repair.
+
 ## Gotchas for future sessions
 - Bengali transcription has ligature/spacing artifacts (e.g., "কাঠা মা" = "কাঠামো" framework). Don't treat OCR spacing as content; the reference images are authoritative.
 - Keep MASTER_REQUIREMENTS.md IDs stable; reference them everywhere (code, tickets, docs).

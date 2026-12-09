@@ -18,5 +18,15 @@
 
 **No code, backend, or database work started** — per instruction, first goal = understanding + UI/UX design & approval.
 
+## 2026-07-12 — Session 2 (Repo repair + GitHub sync)
+
+**Completed**
+- Repaired broken local git state: completed in-progress merge of remote `main` (seed README) with Phase 0 docs; all 13 Phase 0 files verified intact in merge tree.
+- Removed stale lock residue (`.git/refs/heads/master.lock`, `.git/tXogyn9`).
+- Pushed merge (3142f18) to GitHub `main` as fast-forward — no force, no data loss. GitHub now in sync with local.
+- G-01..G-10 presented to owner in Bengali; owner answers pending.
+
+**No new development work** — next objective remains UI/UX design completion + approval (D-07 gate).
+
 ## Next session start point
-Read CLAUDE.md → PROJECT_MEMORY.md → UI_UX_BLUEPRINT.md, run owner review of the UI/UX draft, then open G-item answers.
+Collect owner answers to G-01..G-10 → run owner review of UI_UX_BLUEPRINT.md → approval (D-07 gate).
