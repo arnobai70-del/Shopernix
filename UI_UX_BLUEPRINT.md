@@ -1,68 +1,47 @@
-# Shopernix — UI/UX Blueprint (Draft v1, for owner approval)
+# Shopernix — UI/UX Blueprint v2 (owner-approved designs as scope)
 
-> **Status: DRAFT — awaiting approval (gate D-07).** No development starts until this blueprint is approved. Source coverage per MASTER_REQUIREMENTS.md IDs.
+> **v2 replaces the v1 draft.** Scope = the owner-approved visual design package: `designs/Shopernix_Desktop_Final/` (v0.7 register + **289 PNG**). Status: design-approved pending **final D-07 sign-off on implementation plan**. No development before that approval.
+> v1 (draft, ~50 screens) remains in Git history (commit `649db5a`).
+> Locked design decisions: **D-09/Q1–Q9** (see DECISIONS.md); tokens in `DESIGN_SYSTEM.md`; per-screen mapping in `DESIGN_TRACEABILITY.md`.
 
-## 1. Design direction (recommendation — R)
+## 1. Authoritative artefacts
 
-- **Brand:** Shopernix — Bangladesh-first, trust-forward. Primary palette: deep teal/emerald (trust, commerce) + warm accent (launch energy); bilingual Bangla/English type (Noto Sans Bengali / Inter family).
-- **Principles:** (1) mobile-first (majority traffic via Flutter apps), (2) Bangla-language-first with EN toggle, (3) trust cues everywhere (Verified badge, escrow indicator, QR certificate), (4) low-literacy-friendly: large tap targets, image-led product cards, voice/image search as first-class, (5) campaign-ready: flash-sale zones designed for high-traffic spikes.
-- **Accessibility:** WCAG 2.1 AA target (R).
+| Artefact | Role |
+|---|---|
+| `designs/Shopernix_Desktop_Final/01_Design_Register.md` v0.7 | Design system, palette, grid, states, screen inventory, requirement traceability |
+| 289 PNG (18 module folders) | Approved visual reference — implement as drawn, no redesign |
+| `DESIGN_SYSTEM.md` | Token layer (colors, type, grid, components, states, a11y, i18n) |
+| `DESIGN_TRACEABILITY.md` | 234 screen IDs ↔ requirement IDs ↔ PNG ↔ wave; gaps log |
 
-## 2. Screen inventory (S = source requirement, R = recommended)
+## 2. Design language (locked)
+- **Palette:** Deep Noir `#1A1A1A` primary · Burnt Clay `#C45C3A` accent/CTA · Warm Paper `#F7F4EF` bg · Pure Cream White `#FFFEFA` surface · Soft Taupe `#E0D9CF` border · Deep Olive/Muted Gold/Soft Brick as success/warning/error. (The v1 "deep teal + warm accent" direction is superseded by the approved v06/v07 palette.)
+- **Type:** Inter (EN) + Noto Sans Bengali (BN); Hero 48/64 → Label 14/22.
+- **Grid:** 1440/834/390 → 12/8/4 columns; margin 64/32/16; gutter 24/16/12; radius 6/10/14/18; spacing ×4; touch ≥44×44; AA accessibility.
+- **Numerals/i18n:** BN default with visible EN switch; Bengali numerals in BN, English in EN (D-09/Q7); ৳ currency.
+- **States:** 55 designed state variants + derived loading/empty/error/offline/validation/permission states (D-09/Q3).
 
-### Customer web PWA + app
-| Screen | Covers | Notes |
-|--------|--------|-------|
-| Home (campaign/flash zone) | CF-03 | countdown deals, reels row, category chips |
-| Search results (text/voice/image) | CF-02 | voice + camera entry points; Bangla/EN |
-| Product listing (filters) | CF-03 | category, region-based seller filter, compare |
-| Product detail | CF-03, CF-05 | reels, compare, reviews, stock, seller Verified badge |
-| Cart & one-click checkout / guest checkout | CF-04 | COD default, wallet/cards/gateways |
-| Payment | CF-04 | bKash/Nagad/Rocket/Upay, cards, Shopernix Wallet + cashback |
-| Order tracking (map) | CF-05 | live courier map, events |
-| In-app live chat | CF-05 | buyer↔seller direct |
-| Returns/refunds panel | CF-05 | request + status |
-| Reviews & ratings | CF-05 | verified-purchase only (R) |
-| Wallet & cashback | CF-04 | balance, top-up, cashback ledger |
-| Account | CF-06 | orders, addresses, notifications |
+## 3. Surface & screen coverage (234 IDs — all carried over, none dropped)
 
-### Seller web panel + app
-| Screen | Covers | Notes |
-|--------|--------|-------|
-| e-KYC onboarding wizard | SF-02 | NID, selfie, OTP, trade license/DBID; progress states |
-| Product upload (single + bulk Excel/CSV) | SF-03 | AI description assist; variants; low-stock toggle |
-| Inventory | SF-03 | stock, alerts |
-| Orders | SF-04, SF-06 | push-driven list, new-order highlight |
-| Courier booking | SF-04, LG-02 | one-click Steadfast/Pathao/RedX; barcode invoice + label print |
-| Minishop | SF-05 | custom link preview, share-to-social |
-| Financial dashboard | SF-05 | daily sales, P/L patterns, voucher creation, payout status |
-| Payouts | SF-05 | bank/mobile-bank withdrawal, 3–5 WD escrow notice (BR-204) |
+| Surface | Modules | Screens | Highlights |
+|---|---|---|---|
+| Customer web (D/T/M responsive per Q1) | CW, PD, BY, AC | 66 | home, voice/image search, flash sale, compare, reels; guest/one-click checkout; COD + bKash/Nagad/Rocket/Upay + cards (gateway handoff) + Shopernix Wallet + disabled-but-present bank transfer (Q6); escrow-aware order tracking, chat, returns, wallet/cashback, loyalty |
+| Apps & PWA | AP | 7 | install prompt, offline, permissions, push; **AP-03 retained, pending native design (Q2)** |
+| Seller center | SE, SK, SO, FI | 43 | e-KYC (NID/selfie/OTP/license/DBID), mandatory OTP login; product entry, AI description, variant matrix, Excel/CSV import with row errors; QA status flow; one-click courier booking, barcode invoice + label print; escrow balance, vouchers, payout to bank/MFS with 3–5 WD states |
+| Academy | LM, TR | 29 | 10-lakh campaign landing, free registration, 5 modules, live classes, quizzes, QR certificate + public verification, badge-to-profile; trainer cohorts, 64-district ambassador directory |
+| Admin & ERP | AD, ER | 40 | IP-locked access, RBAC + audit, seller-verification & product-QA queues; full accounting (journal/ledger/TB/P&L/BS/cash-flow), escrow ledger, payout batches with release control, commission rules (G-01: data-driven, 0% default), gateway on/off, cashback/loyalty rules, configurable VAT/BIN (Q8 — nothing hardcoded) |
+| Operations | LG, CR, SM, MG, OP | 49 | courier providers/coverage/rates, failed-booking investigation; omnichannel inbox, bot handoff, IP-PBX console; Meta/CAPI/catalog sync, bot flows, live shopping, campaigns/CAC; monthly KPI (4 metrics), milestones, legal status; service health, rate-limit, security evidence, backups |
 
-### Academy (academy.shopernix.com)
-| Screen | Covers | Notes |
-|--------|--------|-------|
-| Course catalog + 5 modules | LM-01, LM-02 | video lessons, live-class link slots, guidebook download, progress bar |
-| Quiz/exam | LM-04 | end-of-module, auto-graded |
-| Certificate (QR) | LM-04, BR-105 | verifiable QR, auto-link to seller profile |
-| Learner dashboard | LM-01 | enrolled, completed, next step |
+Full per-screen table: `DESIGN_TRACEABILITY.md` §3 (ID · screen · requirement IDs · PNG · states · wave).
 
-### Admin / ERP (admin.shopernix.com, IP-locked)
-| Screen | Covers | Notes |
-|---------|--------|--------|
-| QA product approval queue | KP-01 | verify-before-live workflow |
-| Escrow & payout control | SC-04, BR-204 | release/hold actions, audit |
-| Users/RBAC + audit logs | SC-05 | roles, login/modification trail |
-| KPI dashboard | KP-03 | 4 monthly metrics + live gauges |
+## 4. Business invariants expressed in the UI (unchanged)
+- Escrow: buyer confirmation (AC-11) → escrow release states in FI/ER (FI-11-S50, ER-13/14) — seller is paid only after buyer confirms delivery.
+- Payout 3–5 working days after successful delivery (FI-11, ER-15..17).
+- QA gating: SK-09 draft→QA→correction→live; AD-11..13 approval queue with reason codes (KP-01).
+- Training funnel: LM-01→LM-02→quizzes→LM-18 QR certificate→LM-20 badge→TR-07/08 64-district ambassadors.
 
-## 3. Key flows (wireframe-level, to be drawn in M1)
+## 5. Implementation waves (docs first; no code before D-07 sign-off)
+Wave 0 token shell/i18n → 1 buyer commerce (47 screens) → 2 buyer account (26) → 3 seller center (43) → 4 academy (29) → 5 admin/ERP (40) → 6 operations (49). Totals verified in `DESIGN_TRACEABILITY.md` §2. Responsive web covers D/T/M from one system (Q1); native Flutter apps wait for their own approved design batch.
 
-1. **Buyer:** Home → search (text/voice/image) → PDP → cart → one-click/guest checkout → COD/wallet/gateway → order map tracking → confirm delivery → review.
-2. **Seller onboarding:** Register → e-KYC (NID/selfie/OTP) → course enrollment (Academy) → quiz → certificate+badge → product upload (QA-approved) → minishop live.
-3. **Order fulfillment:** Seller gets push → book courier (one-click) → print barcode/label → dispatch → live tracking → buyer confirms → escrow release → payout 3–5 WD.
-4. **Support:** AI bot (Messenger/WhatsApp) 24/7 → human handoff (CRM + ticketing + IP-PBX) → returns/refunds panel.
+## 6. Open items carried forward
+G-01..G-08, G-10 open (defaults in DECISIONS.md); G-09 rejected-closed. New from design review: native-app design batch (Q1/Q2), print-CSS validation for SO-06/07, official SVG logo replacement when available.
 
-## 4. Open UX questions (do not block approval)
-
-- Campaign landing page style for "10 লাখ উদ্যোক্তা" funnel (SM marketing).
-- Wallet: top-up methods & cashback earning rules (ties to G-01/G-02).
-- Language switcher placement (header vs OS-detect).

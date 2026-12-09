@@ -1,7 +1,6 @@
 # Shopernix — Database Plan (logical model, pre-DDL)
 
-No schema/DDL until Phase 2 (architecture freeze). This document locks the **logical** data model so it can be reviewed alongside the UI/UX blueprint.
-Engines (D-05): PostgreSQL (system of record) · Redis (cache/session) · Elasticsearch (catalog search) · S3+CDN (media).
+No schema/DDL until Phase 2 (architecture freeze). This document locks the **logical** data model, updated for the approved design package (D-09/Q1–Q9). Engines (D-05): PostgreSQL (system of record) · Redis (cache/session) · Elasticsearch (catalog search) · S3+CDN (media).
 Security: AES-256 at-rest for NID, bank credentials, passwords (SC-03); PII columns marked.
 
 ## 1. Core entity map
@@ -19,6 +18,14 @@ Security: AES-256 at-rest for NID, bank credentials, passwords (SC-03); PII colu
 | ERP/Admin | erp_accounting_entry, vendor_payout, audit_log, kpi_snapshot | AR-08, SC-05, KP-03 |
 | QA | product_qa_review | KP-01 |
 | Support | ticket, crm_contact, ipbx_call | AR-08 |
+| Accounting (from ER-01..25 designs) | chart_of_accounts, journal_entry (+lines), general_ledger, fiscal_period, reconciliation_match | AR-08, ER designs |
+| Commission rules (G-01, data-driven) | commission_rule (platform/category/seller scope), commission_rule_version | G-01, ER-19/20 |
+| Payment config | payment_gateway (enable/disable), payment_method (bank transfer admin-controlled per Q6) | G-02, ER-21/22, Q6 |
+| Tax/invoice config (no hardcoded rates) | tax_rule (rate, BIN, effective period), invoice_template | Q8, BR-03 |
+| Loyalty/cashback rules | loyalty_rule, cashback_rule | RD-06, ER-24 |
+| Courier config | courier_provider, coverage_rule, rate_card | G-05, LG-01..04 |
+| Campaign | campaign, campaign_offer, kpi_metric_monthly | RD-05/06, SM-14..16, MG-01..04 |
+| Localization | locale (bn/en), numeral_mode per Q7 (display-layer concern; stored data language-independent) | Q7, NFR-08 |
 
 ## 2. Key relationships
 
@@ -41,6 +48,9 @@ Security: AES-256 at-rest for NID, bank credentials, passwords (SC-03); PII colu
 
 ## 4. Open data questions (flag, don't guess)
 
-- G-01 commission/fee fields: keep as config-driven (no hardcoded rates).
-- G-03 multi-currency: schema designed for single-currency (BDT) now; currency code field reserved for future.
-- G-08 data residency: primary region TBD pending compliance (recommended ap-southeast).
+- G-01 commission/fee fields: keep as config-driven (no hardcoded rates). Q6: bank transfer payment method is admin-controlled (enabled/disabled flag), never removed.
+- G-03 multi-currency: schema designed for single-currency (BDT) now; currency code field reserved for future. Financial values stored language-independent; Bengali/English numeral rendering is display-only (Q7).
+- G-08 data residency: primary region TBD pending compliance (recommended ap-southeast). Q8: VAT/tax/BIN/invoice fields are configurable entities — no rate is hardcoded and no unverified legal rule is activated by default.
+- Uptime 99.9% is an operational target (Q5), not schema-affecting.
+- AP-03 native-app screens pending design (Q2) — no schema impact; identity/order entities are shared.
+

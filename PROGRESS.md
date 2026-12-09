@@ -46,3 +46,21 @@ Collect owner answers to G-01..G-10 â†’ run owner review of UI_UX_BLUEPRINT.md â
 
 **Next session start point**
 Owner review of `UI_UX_BLUEPRINT.md` -> approval -> Phase 1 (wireframes + DDL from DATABASE_PLAN.md). Still pending: answers to G-01..G-08 and G-10. No dates asserted for this session.
+
+## Session 4 - Phase A: approved design package integrated (documentation only)
+
+**Completed**
+- Inspected the approved design package `designs/Shopernix_Desktop_Final/`: register v0.7 + **289 PNG** (233 screen + 55 state variants + 1 full-page home) across 18 module folders. Palette, typography, grid and state rules extracted.
+- Owner decisions Q1-Q9 captured and locked as **D-09**; Q1-Q9 answers recorded in DECISIONS.md and DESIGN_SYSTEM.md.
+- Created `DESIGN_SYSTEM.md` (color/type/grid/radius/spacing/components/states/a11y/i18n tokens from the approved register).
+- Created `DESIGN_TRACEABILITY.md`: all **234 screen IDs** mapped to requirement IDs, PNG, state variants and implementation wave; 12-row gap/decision log; scripted verification log (233/234 screens have a PNG - only AP-03 pending native design; 55/55 state PNG resolved; wave totals 47+26+43+29+40+49 = 234).
+- Rewrote `UI_UX_BLUEPRINT.md` as **v2** covering all 234 IDs (v1 retained in Git history); palette corrected from the old "deep teal" draft to the approved Deep Noir + Burnt Clay on Warm Paper.
+- Updated `DATABASE_PLAN.md` logically (no DDL): accounting/journal/ledger, commission-rule versioning, payment-gateway config, configurable tax/BIN, loyalty/cashback rules, courier coverage + rate cards, campaign/KPI, locale settings.
+- Fixed design-register inconsistencies: G-09 now marked rejected-closed; D-08 and D-09 rows added.
+- Added `designs/Shopernix_Desktop_Final.zip` (97 MB) to `.gitignore` so the redundant archive is never committed.
+
+**Not done (by instruction)**
+- No application, backend, database, DDL, scaffolding or dependency work. `UI_UX_BLUEPRINT.md` v2 awaits final D-07 sign-off.
+
+**Next session start point**
+Owner final D-07 approval of the v2 blueprint + implementation plan -> Wave 0 (design tokens, shell, i18n). Open: G-01..G-08, G-10; native-app design batch (AP-03); official SVG logo; print-CSS validation for SO-06/07.

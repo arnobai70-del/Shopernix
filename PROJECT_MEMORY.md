@@ -28,6 +28,13 @@ Persistent context for any session. Update at end of every session. Read this FI
 - G-08: data residency / BIDA / NBR e-invoicing compliance.
 - G-10: "5 lakh" (trained milestone) vs "10 lakh" (total target) scope — confirm.
 
+## Design package (owner-approved — primary visual reference)
+- Location: `designs/Shopernix_Desktop_Final/` — `01_Design_Register.md` v0.7, `00_Screen_Index.xlsx`, **289 PNG** in 18 module folders (233 screen + 55 state variants + 1 full-page home).
+- **234 screen IDs** total across CW/PD/BY/AC/AP/SE/SK/SO/FI/LM/TR/AD/ER/LG/CR/SM/MG/OP.
+- Palette: Deep Noir `#1A1A1A`, Burnt Clay `#C45C3A`, Warm Paper `#F7F4EF`, Cream `#FFFEFA`, Soft Taupe `#E0D9CF`. Type: Inter + Noto Sans Bengali.
+- Rule: implement as drawn — no independent redesign. Gaps go to `DESIGN_TRACEABILITY.md` §5, never guessed.
+- Only **AP-03** lacks a design (pending native-app batch, D-09/Q2). No mobile/tablet PNGs — responsive layouts are derived (D-09/Q1).
+
 ## Locked Decisions (full detail in DECISIONS.md)
 - D-01 name Shopernix · D-02 domain strategy · D-03 pilot 2,000–3,000 · D-04 M4 target 10,000 · D-05 stack locked · D-06 Shopernix Wallet · D-07 Phase 0 complete / UI-UX gate.
 
