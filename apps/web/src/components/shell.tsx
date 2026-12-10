@@ -20,8 +20,13 @@ export function AppHeader({
     <header className="sticky top-0 z-40 border-b border-border bg-surface">
       <Container className="flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2">
         <Link href={`/${locale}`} className="flex min-h-11 items-center gap-3">
-          <span className="text-h2 font-semibold leading-none tracking-tight text-text">Shopernix</span>
-          <span lang={localeTag} className="hidden max-w-64 text-label leading-tight text-text-muted lg:block">
+          <span className="text-h2 font-semibold leading-none tracking-tight text-text">
+            Shopernix
+          </span>
+          <span
+            lang={localeTag}
+            className="hidden max-w-64 text-label leading-tight text-text-muted lg:block"
+          >
             {messages.app.tagline}
           </span>
         </Link>

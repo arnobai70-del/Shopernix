@@ -39,19 +39,33 @@ Persistent context for any session. Update at end of every session. Read this FI
 - D-01 name Shopernix · D-02 domain strategy · D-03 pilot 2,000–3,000 · D-04 M4 target 10,000 · D-05 stack locked · D-06 Shopernix Wallet · D-07 Phase 0 complete / UI-UX gate · D-08 workspace + canonical `main` + docs-only until D-07 · D-09 design package approval (Q1–Q9).
 
 ## Phase gates
-- **NOW = Phase 0:** docs done; **next gate = UI_UX_BLUEPRINT.md approval (D-07).** No app/backend/DB code until it's approved.
+- **NOW = Wave 0 foundation delivered (green, committed `cfa657f`); D-07 final sign-off still requested.**
+- Flag (open, needs owner): `.clinerules` §2 still states the D-07 hard stop (no scaffolding), but the Wave 0 scaffold predates the commit and implements nothing beyond the approved design package (D-09) — tokens, i18n, UI primitives, one verification page. Owner should confirm D-07 or reword the gate so rules and repo agree. No backend/DB/DDL/payment work exists.
 - Phase 1: UI/UX approved → wireframes + DDL.
 - Phase 2: architecture freeze → schema + CI/CD + first services.
 - Phase 3: dev per DEVELOPMENT_ROADMAP.md week sequencing.
 
-## Git/GitHub state (verified session 5, 2026-12-10)
+## Git/GitHub state (verified session 6, 2026-12-10)
 - Canonical branch: local `main` tracking `origin/main`. The `master` name no longer exists in this repo; surviving `master` mentions in older notes are history only.
 - Remote `origin` -> `https://github.com/arnobai70-del/Shopernix.git` (HTTPS; no credentials embedded in the URL - never commit tokens, keys or .env).
-- HEAD = `origin/main` = `3b612ff` ("Add approved design reference: 289 PNG + screen index (zip excluded)"). Pushed this session; ahead/behind 0/0; working tree clean, no locks.
+- HEAD = `origin/main` = `cfa657f` ("Wave 0 foundation: Next.js 16 monorepo + design tokens + i18n + UI kit (all gates green)", 61 files, +12,267/-2). Pushed session 6; ahead/behind 0/0; working tree clean.
+- Prior history: `0533aac` session-5 memory sync, `3b612ff` design reference (289 PNG).
 - `.gitignore` excludes `designs/Shopernix_Desktop_Final.zip` (97 MB archive present locally, never committed).
+
+## Wave 0 codebase (committed `cfa657f`)
+- npm workspaces: `apps/web` (Next.js 16.5 + Turbopack + Tailwind 4) and `packages/{design-tokens,i18n,ui}`. Workspace packages export TS source directly, so `next.config.ts` lists them in `transpilePackages`.
+- **The gate is `npm run verify`** = `format:check -> lint -> typecheck -> test -> build`. It must exit 0 before every commit. Current state: 44/44 tests, 7 static routes. (`*.md` is in `.prettierignore` — Markdown docs are hand-maintained to keep diffs reviewable; code is Prettier-formatted.)
+- Routes: `/[locale]` (foundation/style verification page), `/[locale]/states`, `[...rest]` catch-all, `src/proxy.ts` (Next 16 replacement for `middleware`) redirecting unprefixed URLs to `/bn` (D-09/Q7).
+- Tokens exist in **two surfaces that must stay identical**: `packages/design-tokens/src/tokens.css` (Tailwind) and `tokens.ts` (JS/charts/PDF). `tokens.test.ts` fails on any drift — never edit one alone.
+- `packages/i18n` holds BN (default) + EN catalogs; `en.ts` is typed against `Messages = typeof bn` so key drift is a compile error, and tests cover key parity, empty copy, placeholder parity and Bengali script.
 
 ## Gotchas for future sessions
 - Bengali transcription has ligature/spacing artifacts (e.g., "কাঠা মা" = "কাঠামো" framework). Don't treat OCR spacing as content; the reference images are authoritative.
 - Keep MASTER_REQUIREMENTS.md IDs stable; reference them everywhere (code, tickets, docs).
 - Escrow + 3–5WD payout + QA gating are **hard business invariants** (BUSINESS_RULES.md BR-203/204, BR-104) — never build around them.
 - Token efficiency: for scope questions read MASTER_REQUIREMENTS.md; for "what did we decide" read DECISIONS.md + this file; don't re-read the PDF.
+- **Vitest (`vitest.config.mts`) must keep `oxc: { jsx: { runtime: 'automatic' } }`.** tsconfig uses `jsx: preserve` for Next and Vite 8 (Rolldown) ignores `esbuild` options entirely; drop it and every `.tsx` test dies with "content contains invalid JS syntax".
+- Any test that touches `import.meta.url` + `fileURLToPath` needs a `@vitest-environment node` docblock — the default jsdom environment rewrites the URL to `http://` and Node then throws "The URL must be of scheme file".
+- `packages/ui/src/jest-dom-matchers.d.ts` is a deliberate bridge for Vitest 5's two-parameter `Assertion<R, T>`; its `eslint-disable` block is intentional — do not "clean it up".
+- Prettier/`.editorconfig` are wired in; `package-lock.json` is committed (npm workspaces, not pnpm/yarn — do not introduce a second lockfile).
+- The terminal wraps some npm/next output with stray ANSI bytes (e.g. a bogus `ext-build (v16.5.1)` line); that is display noise, not file content — verify with `git diff`, not the console.

@@ -4,6 +4,7 @@ out
 coverage
 package-lock.json
 designs
+*.md
 *.png
 *.xlsx
 *.pdf

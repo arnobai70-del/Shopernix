@@ -49,7 +49,11 @@ export default async function StatesPage({ params }: { params: Promise<{ locale:
       <Section id="state-patterns" title={messages.foundation.sections.states}>
         <PageGrid className="md:grid-cols-2">
           <LoadingState title={s.loading.title} description={s.loading.description} />
-          <EmptyState title={s.empty.title} description={s.empty.description} icon={<AlertIcon className="size-8" />} />
+          <EmptyState
+            title={s.empty.title}
+            description={s.empty.description}
+            icon={<AlertIcon className="size-8" />}
+          />
           <EmptyState
             title={s.noResults.title}
             description={s.noResults.description}
@@ -79,7 +83,10 @@ export default async function StatesPage({ params }: { params: Promise<{ locale:
               </Button>
             }
           />
-          <EmptyState title={s.permissionDenied.title} description={s.permissionDenied.description} />
+          <EmptyState
+            title={s.permissionDenied.title}
+            description={s.permissionDenied.description}
+          />
           <EmptyState title={s.maintained.title} description={s.maintained.description} />
         </PageGrid>
       </Section>

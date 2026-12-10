@@ -82,7 +82,10 @@ export const en: Messages = {
       title: 'Check the highlighted fields',
       description: 'Correct the marked fields and submit again.',
     },
-    maintained: { title: 'Temporarily unavailable', description: 'Maintenance in progress. Try again shortly.' },
+    maintained: {
+      title: 'Temporarily unavailable',
+      description: 'Maintenance in progress. Try again shortly.',
+    },
   },
   forms: {
     required: 'This field is required',
@@ -166,6 +169,7 @@ export const en: Messages = {
     homeTitle: 'Shopernix — Foundation',
     homeDescription: 'Shopernix design system and development foundation verification page.',
     statesTitle: 'State patterns — Shopernix',
-    statesDescription: 'Loading, empty, error, success, offline and permission-denied state patterns.',
+    statesDescription:
+      'Loading, empty, error, success, offline and permission-denied state patterns.',
   },
 };

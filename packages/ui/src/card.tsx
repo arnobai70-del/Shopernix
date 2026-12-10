@@ -45,7 +45,11 @@ export function CardTitle({ className, children, ...rest }: HTMLAttributes<HTMLH
   );
 }
 
-export function CardDescription({ className, children, ...rest }: HTMLAttributes<HTMLParagraphElement>) {
+export function CardDescription({
+  className,
+  children,
+  ...rest
+}: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p className={cn('text-label text-text-muted', className)} {...rest}>
       {children}
@@ -63,7 +67,10 @@ export function CardContent({ className, children, ...rest }: HTMLAttributes<HTM
 
 export function CardFooter({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn('flex flex-wrap items-center gap-3 border-t border-border p-5', className)} {...rest}>
+    <div
+      className={cn('flex flex-wrap items-center gap-3 border-t border-border p-5', className)}
+      {...rest}
+    >
       {children}
     </div>
   );

@@ -85,7 +85,10 @@ export const bn = {
       title: 'কিছু তথ্য আবার দেখুন',
       description: 'চিহ্নিত ঘরগুলো ঠিক করে আবার জমা দিন।',
     },
-    maintained: { title: 'সাময়িকভাবে বন্ধ', description: 'রক্ষণাবেক্ষণের কাজ চলছে, কিছুক্ষণ পরে আবার আসুন।' },
+    maintained: {
+      title: 'সাময়িকভাবে বন্ধ',
+      description: 'রক্ষণাবেক্ষণের কাজ চলছে, কিছুক্ষণ পরে আবার আসুন।',
+    },
   },
   forms: {
     required: 'এই তথ্যটি আবশ্যক',
@@ -178,4 +181,3 @@ export const bn = {
  * Bangla without an English counterpart (or vice versa) becomes a compile error.
  */
 export type Messages = typeof bn;
-

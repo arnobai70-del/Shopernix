@@ -37,7 +37,12 @@ export function TR({ className, children, ...rest }: HTMLAttributes<HTMLTableRow
   );
 }
 
-export function TH({ className, children, scope = 'col', ...rest }: ThHTMLAttributes<HTMLTableCellElement>) {
+export function TH({
+  className,
+  children,
+  scope = 'col',
+  ...rest
+}: ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
       scope={scope}
@@ -80,7 +85,10 @@ export function TablePagination({
   className,
 }: TablePaginationProps) {
   return (
-    <nav aria-label={label} className={cn('flex items-center justify-between gap-3 p-3', className)}>
+    <nav
+      aria-label={label}
+      className={cn('flex items-center justify-between gap-3 p-3', className)}
+    >
       <p className="text-label text-text-muted">{pageOf(page, pageCount)}</p>
       <div className="flex items-center gap-2">
         <button

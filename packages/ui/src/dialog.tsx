@@ -133,7 +133,9 @@ export function Dialog({
         </div>
         <div className="p-5 sm:p-6">{children}</div>
         {footer ? (
-          <div className="flex flex-wrap justify-end gap-3 border-t border-border p-5 sm:p-6">{footer}</div>
+          <div className="flex flex-wrap justify-end gap-3 border-t border-border p-5 sm:p-6">
+            {footer}
+          </div>
         ) : null}
       </div>
     </div>,

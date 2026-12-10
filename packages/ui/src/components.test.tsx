@@ -45,10 +45,7 @@ describe('Button', () => {
 describe('IconButton', () => {
   it('requires and applies an accessible name', () => {
     render(<IconButton label="মেনু খুলুন" icon={<span />} />);
-    expect(screen.getByRole('button', { name: 'মেনু খুলুন' })).toHaveAttribute(
-      'title',
-      'মেনু খুলুন',
-    );
+    expect(screen.getByRole('button', { name: 'মেনু খুলুন' })).toHaveAttribute('title', 'মেনু খুলুন');
   });
 });
 

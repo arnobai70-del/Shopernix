@@ -105,11 +105,17 @@ export function Breadcrumbs({
           return (
             <li key={`${item.label}-${index}`} className="flex items-center gap-1.5">
               {item.href && !isLast ? (
-                <a href={item.href} className="rounded-chip underline-offset-2 hover:text-text hover:underline">
+                <a
+                  href={item.href}
+                  className="rounded-chip underline-offset-2 hover:text-text hover:underline"
+                >
                   {item.label}
                 </a>
               ) : (
-                <span aria-current={isLast ? 'page' : undefined} className={isLast ? 'text-text' : undefined}>
+                <span
+                  aria-current={isLast ? 'page' : undefined}
+                  className={isLast ? 'text-text' : undefined}
+                >
                   {item.label}
                 </span>
               )}

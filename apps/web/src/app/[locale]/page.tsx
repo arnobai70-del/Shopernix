@@ -59,11 +59,7 @@ const sampleRows = [
  * Verifies tokens, typography, i18n formatting and the approved component primitives.
  * Business screens start in Wave 1 — nothing here represents a live feature.
  */
-export default async function FoundationPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function FoundationPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
 
@@ -82,11 +78,19 @@ export default async function FoundationPage({
         <p className="max-w-3xl text-label text-text-muted">{t.requirements.note}</p>
       </header>
 
-      <Section id="tokens" title={t.sections.tokens} description={messages.app.tagline} className="mt-6">
+      <Section
+        id="tokens"
+        title={t.sections.tokens}
+        description={messages.app.tagline}
+        className="mt-6"
+      >
         <PageGrid>
           {swatches.map((swatch) => (
             <Card key={swatch.name} className="overflow-hidden">
-              <div aria-hidden="true" className={`h-14 w-full border-b border-border ${swatch.className}`} />
+              <div
+                aria-hidden="true"
+                className={`h-14 w-full border-b border-border ${swatch.className}`}
+              />
               <CardContent className="py-3">
                 <p className="text-label font-medium text-text">{swatch.name}</p>
                 <p className="font-mono text-label text-text-muted">{swatch.hex}</p>
@@ -96,7 +100,11 @@ export default async function FoundationPage({
         </PageGrid>
       </Section>
 
-      <Section id="typography" title={t.sections.typography} description="Inter · Noto Sans Bengali">
+      <Section
+        id="typography"
+        title={t.sections.typography}
+        description="Inter · Noto Sans Bengali"
+      >
         <Card>
           <CardContent className="flex flex-col gap-4">
             <p className="text-hero text-text">Shopernix</p>
@@ -105,12 +113,18 @@ export default async function FoundationPage({
             <p className="text-body text-text">
               {t.labels.sampleProduct} · body 16/26 — Inter + Noto Sans Bengali (D-09/Q4)
             </p>
-            <p className="text-label text-text-muted">{t.labels.statuses} · label 14/22 · weight 500</p>
+            <p className="text-label text-text-muted">
+              {t.labels.statuses} · label 14/22 · weight 500
+            </p>
           </CardContent>
         </Card>
       </Section>
 
-      <Section id="numerals" title={t.sections.numerals} description="BN → Bengali numerals · EN → Latin numerals">
+      <Section
+        id="numerals"
+        title={t.sections.numerals}
+        description="BN → Bengali numerals · EN → Latin numerals"
+      >
         <PageGrid className="md:grid-cols-2">
           <Card>
             <CardHeader>
@@ -177,7 +191,11 @@ export default async function FoundationPage({
               hint={t.labels.perMonth}
             />
             <StatCard label={t.labels.escrow} value="BR-203" hint={t.labels.payoutIn} />
-            <StatCard label={t.sections.tokens} value={formatNumber(234, locale)} hint={t.eyebrow} />
+            <StatCard
+              label={t.sections.tokens}
+              value={formatNumber(234, locale)}
+              hint={t.eyebrow}
+            />
           </PageGrid>
         </div>
       </Section>
@@ -256,7 +274,11 @@ export default async function FoundationPage({
 
       <Section id="states" title={t.sections.states}>
         <PageGrid className="md:grid-cols-2">
-          <LoadingState title={messages.states.loading.title} description={messages.states.loading.description} label={messages.a11y.loadingSpinner} />
+          <LoadingState
+            title={messages.states.loading.title}
+            description={messages.states.loading.description}
+            label={messages.a11y.loadingSpinner}
+          />
           <EmptyState
             title={messages.states.empty.title}
             description={messages.states.empty.description}
@@ -279,9 +301,7 @@ export default async function FoundationPage({
         <Card>
           <CardContent className="flex flex-col gap-2 text-label text-text-muted">
             <p>{t.requirements.note}</p>
-            <p className="font-mono">
-              npm run verify → lint · typecheck · test · build
-            </p>
+            <p className="font-mono">npm run verify → lint · typecheck · test · build</p>
           </CardContent>
         </Card>
       </Section>

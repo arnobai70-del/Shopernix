@@ -12,12 +12,25 @@ export function Container({
   as?: 'div' | 'main' | 'section' | 'header' | 'footer';
 }) {
   const Tag = as;
-  return <Tag className={cn('mx-auto w-full max-w-page px-4 md:px-8 lg:px-16', className)}>{children}</Tag>;
+  return (
+    <Tag className={cn('mx-auto w-full max-w-page px-4 md:px-8 lg:px-16', className)}>
+      {children}
+    </Tag>
+  );
 }
 
 /** 4 / 8 / 12 column grid at mobile / tablet / desktop. */
 export function PageGrid({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('grid grid-cols-4 gap-3 md:grid-cols-8 md:gap-4 lg:grid-cols-12 lg:gap-6', className)}>{children}</div>;
+  return (
+    <div
+      className={cn(
+        'grid grid-cols-4 gap-3 md:grid-cols-8 md:gap-4 lg:grid-cols-12 lg:gap-6',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function Section({
@@ -48,7 +61,13 @@ export function Section({
 }
 
 /** Visually hidden until focused — the first tab stop must skip the navigation. */
-export function SkipLink({ children, href = '#main-content' }: { children: ReactNode; href?: string }) {
+export function SkipLink({
+  children,
+  href = '#main-content',
+}: {
+  children: ReactNode;
+  href?: string;
+}) {
   return (
     <a
       href={href}

@@ -22,7 +22,10 @@ export function Stepper({
   ariaLabel: string;
 }) {
   return (
-    <ol aria-label={ariaLabel} className={cn('flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-0', className)}>
+    <ol
+      aria-label={ariaLabel}
+      className={cn('flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-0', className)}
+    >
       {steps.map((step, index) => {
         const isComplete = index < currentStep;
         const isCurrent = index === currentStep;
@@ -55,7 +58,10 @@ export function Stepper({
             {index < steps.length - 1 ? (
               <span
                 aria-hidden="true"
-                className={cn('mx-3 hidden h-px min-w-6 flex-1 sm:block', isComplete ? 'bg-success' : 'bg-border')}
+                className={cn(
+                  'mx-3 hidden h-px min-w-6 flex-1 sm:block',
+                  isComplete ? 'bg-success' : 'bg-border',
+                )}
               />
             ) : null}
           </li>

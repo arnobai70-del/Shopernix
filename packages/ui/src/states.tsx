@@ -84,5 +84,10 @@ export function EmptyState({
 
 /** Skeleton block used while real data loads (never flash empty markup). */
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden="true" className={cn('animate-pulse rounded-control bg-surface-muted', className)} />;
+  return (
+    <div
+      aria-hidden="true"
+      className={cn('animate-pulse rounded-control bg-surface-muted', className)}
+    />
+  );
 }

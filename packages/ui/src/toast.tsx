@@ -40,7 +40,12 @@ export type ToastViewportProps = {
 
 /** True only after hydration — the portal must not run during SSR. */
 const emptySubscribe = () => () => {};
-const useIsClient = () => useSyncExternalStore(emptySubscribe, () => true, () => false);
+const useIsClient = () =>
+  useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
 /** Renders a stack of transient toasts in a polite live region (never assertive — WCAG 2.1 AA). */
 export function ToastViewport({
@@ -55,7 +60,11 @@ export function ToastViewport({
   if (!isClient) return null;
 
   return createPortal(
-    <div role="region" aria-label={regionLabel} className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end">
+    <div
+      role="region"
+      aria-label={regionLabel}
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end"
+    >
       <div aria-live="polite" aria-atomic="false" className="flex w-full max-w-sm flex-col gap-2">
         {toasts.map((toast) => (
           <ToastItem
@@ -105,7 +114,13 @@ function ToastItem({
           <p className="mt-0.5 text-label text-text-muted">{toast.description}</p>
         ) : null}
       </div>
-      <IconButton label={closeLabel} icon={<CloseIcon />} onClick={dismiss} size="sm" variant="ghost" />
+      <IconButton
+        label={closeLabel}
+        icon={<CloseIcon />}
+        onClick={dismiss}
+        size="sm"
+        variant="ghost"
+      />
     </div>
   );
 }

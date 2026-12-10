@@ -4,7 +4,10 @@ import { Container } from '@shopernix/ui';
 /** Unknown locale or unknown route — rendered inside the locale shell, so <html lang> is correct. */
 export default function LocaleNotFound() {
   return (
-    <Container as="main" className="flex flex-col items-center justify-center gap-4 py-20 text-center">
+    <Container
+      as="main"
+      className="flex flex-col items-center justify-center gap-4 py-20 text-center"
+    >
       <p className="text-label font-medium tracking-wide text-accent">404</p>
       <h1 className="text-h1 text-text">পাতাটি পাওয়া যায়নি</h1>
       <p className="max-w-md text-body text-text-muted">

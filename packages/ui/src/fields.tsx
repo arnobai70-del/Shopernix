@@ -1,6 +1,12 @@
 'use client';
 
-import { forwardRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import {
+  forwardRef,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from 'react';
 import { cn } from './lib/cn';
 import { describedBy, FieldShell, useFieldIds } from './field';
 import { Input, Select, Textarea } from './input';
@@ -134,9 +140,7 @@ export const CheckboxField = forwardRef<HTMLInputElement, CheckboxFieldProps>(
             {label}
           </label>
         </div>
-        {hint && !error ? (
-          <p className="ps-7 text-label text-text-muted">{hint}</p>
-        ) : null}
+        {hint && !error ? <p className="ps-7 text-label text-text-muted">{hint}</p> : null}
         {error ? (
           <p className="ps-7 text-label text-error" role="alert">
             {error}
@@ -163,7 +167,14 @@ export const SwitchField = forwardRef<HTMLInputElement, SwitchFieldProps>(functi
     <div className={cn('flex flex-col gap-1', className)}>
       <label htmlFor={ids.id} className="flex cursor-pointer items-center gap-3">
         <span className="relative inline-flex">
-          <input ref={ref} id={ids.id} type="checkbox" role="switch" className="peer sr-only" {...rest} />
+          <input
+            ref={ref}
+            id={ids.id}
+            type="checkbox"
+            role="switch"
+            className="peer sr-only"
+            {...rest}
+          />
           <span
             aria-hidden="true"
             className="h-6 w-11 rounded-full bg-border transition-colors peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-bg"
