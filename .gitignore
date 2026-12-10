@@ -1,5 +1,34 @@
+# dependencies
 node_modules/
+.pnp
+
+# builds / caches
+.next/
+out/
+build/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# environment (never commit secrets)
 .env
-*.local
+.env.*
+!.env.example
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+*.log
+
+# misc
 .DS_Store
+*.local
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# design archive (97 MB, never committed)
 designs/Shopernix_Desktop_Final.zip

@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@import '@shopernix/design-tokens/tokens.css';
+
+/*
+ * Workspace packages are symlinked into node_modules, which Tailwind excludes from automatic
+ * source detection — scan them explicitly so component classes are generated.
+ */
+@source '../../../../packages/ui/src';
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Bengali copy uses Noto Sans Bengali; brand name stays Latin. */
+  [lang='bn'] body,
+  body[lang='bn'] {
+    font-family: var(--font-bengali);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

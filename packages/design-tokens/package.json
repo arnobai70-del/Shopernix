@@ -1,0 +1,14 @@
+{
+  "name": "@shopernix/design-tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shopernix design tokens — single source of truth from DESIGN_SYSTEM.md (D-09)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@shopernix/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shopernix UI component library — implements the owner-approved design system as drawn",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@shopernix/design-tokens": "0.0.0",
+    "@shopernix/i18n": "0.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

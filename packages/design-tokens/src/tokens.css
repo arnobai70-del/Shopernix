@@ -1,0 +1,52 @@
+/*
+ * Shopernix design tokens — source: DESIGN_SYSTEM.md §1–§4 + designs/Shopernix_Desktop_Final/01_Design_Register.md v0.7.
+ * Owner-approved (D-09). Implement exactly as drawn — never redesign these values.
+ * Consumed by apps/web/src/app/globals.css via `@import "@shopernix/design-tokens/tokens.css";`.
+ */
+@theme {
+  /* §1 Color tokens (HEX locked) */
+  --color-primary: #1a1a1a; /* Deep Noir */
+  --color-primary-hover: #111111; /* Soft Black */
+  --color-bg: #f7f4ef; /* Warm Paper */
+  --color-surface: #fffefa; /* Pure Cream White */
+  --color-surface-muted: #f0ebe3; /* Light Warm Gray */
+  --color-border: #e0d9cf; /* Soft Taupe */
+  --color-text: #1a1a1a; /* Near Black */
+  --color-text-muted: #6b6560; /* Warm Gray */
+  --color-accent: #c45c3a; /* Burnt Clay */
+  --color-success: #3a5c40; /* Deep Olive */
+  --color-warning: #c49a3c; /* Muted Gold */
+  --color-error: #b03a3a; /* Soft Brick */
+
+  /* §2 Typography — Inter (EN) + Noto Sans Bengali (BN), scale in px size / line-height */
+  --font-sans: var(--font-inter), 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+  --font-bengali: var(--font-noto-sans-bengali), var(--font-inter), 'Noto Sans Bengali', sans-serif;
+
+  --text-hero: 3rem; /* 48 */
+  --text-hero--line-height: 4rem; /* 64 */
+  --text-hero--font-weight: 600;
+  --text-h1: 2.25rem; /* 36 */
+  --text-h1--line-height: 3rem; /* 48 */
+  --text-h1--font-weight: 600;
+  --text-h2: 1.75rem; /* 28 */
+  --text-h2--line-height: 2.25rem; /* 36 */
+  --text-h2--font-weight: 600;
+  --text-body: 1rem; /* 16 */
+  --text-body--line-height: 1.625rem; /* 26 */
+  --text-label: 0.875rem; /* 14 */
+  --text-label--line-height: 1.375rem; /* 22 */
+  --text-label--font-weight: 500;
+
+  /* §4 Radius scale 6 / 10 / 14 / 18 */
+  --radius-chip: 6px;
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-sheet: 18px;
+
+  /* §3 Layout — reference viewports 1440 / 834 / 390; content max width 1440 */
+  --container-page: 90rem; /* 1440 */
+
+  /* §4 Elevation — very soft, low opacity */
+  --shadow-soft: 0 1px 2px rgb(26 26 26 / 0.04), 0 8px 24px rgb(26 26 26 / 0.06);
+  --shadow-raised: 0 2px 6px rgb(26 26 26 / 0.06), 0 16px 40px rgb(26 26 26 / 0.1);
+}

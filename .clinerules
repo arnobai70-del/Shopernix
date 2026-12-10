@@ -30,3 +30,17 @@
 
 ## 6. Communication
 - Reply in Bengali by default (owner's language). Code, filenames, IDs and commands stay English.
+- Be concise: report decisions, what changed, and what is next. No filler.
+
+## 7. Autonomy (owner-authorized 2026-12-10)
+- Work autonomously until all approved tasks are complete. Do not ask for permission to do routine, in-scope work.
+- Routine work that needs NO approval: coding inside the current approved scope, file edits, dependency installation already implied by a locked decision, debugging, running tests/lint/typecheck/build, Git commits, and pushes to `origin/main`.
+- Never stop midway and never present a progress update as task completion. Continue the pending tasks in the same session.
+- Avoid repeated work and unnecessary token consumption: read a file once, batch independent reads/searches/commands, and do not re-verify what is already proven green.
+- Approval IS required, and the agent must stop and ask, for:
+  1. critical business decisions (pricing/commission, payouts, escrow behaviour, legal/compliance, KPI targets, any locked-decision change D-01..D-09);
+  2. destructive operations (data loss, recursive deletes, history rewriting, force-push, dropping branches);
+  3. security risks (committing secrets, weakening auth, opening ports/public endpoints);
+  4. production deployments and anything that spends real money.
+- Preserve all existing project rules, requirements and approved decisions (sections 1-6 stay in force). Maintain permanent project memory: append to `PROGRESS.md`, update `PROJECT_MEMORY.md` at the end of every session.
+- These instructions apply to every future session and remain until the owner explicitly revokes them.

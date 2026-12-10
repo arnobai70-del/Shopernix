@@ -1,0 +1,13 @@
+{
+  "name": "@shopernix/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shopernix BN/EN internationalization + locale-aware number, currency and date formatting (D-09/Q7)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}
